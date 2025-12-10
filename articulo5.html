@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buenas Prácticas Virtuales</title>
+    <style>
+        :root { 
+            --accent: #ba68c8; 
+            --bg: #fdfbf7; 
+            --text: #37474f;
+            --shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        body { 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+            background: var(--bg); 
+            color: var(--text); 
+            line-height: 1.8; 
+            margin: 0; 
+            padding: 0; 
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .main-wrapper {
+            max-width: 1200px; 
+            margin: 4rem auto; 
+            padding: 0 2rem;
+            display: flex;
+            gap: 3rem;
+        }
+
+        /* Estilos del Contenido Principal y Sidebar */
+        .article-content { flex-grow: 1; min-width: 60%; }
+        .sidebar { min-width: 280px; max-width: 300px; padding-top: 5rem; }
+
+        /* Estilos de la Barra de Progreso */
+        .progress-bar-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: #e0e0e0;
+            z-index: 2000;
+        }
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background-color: var(--accent);
+            transition: width 0.1s;
+        }
+
+        /* Header Minimalista */
+        .article-header { margin-bottom: 3rem; }
+        .article-header h1 { font-size: 2.5rem; font-weight: 300; margin-bottom: 1rem; color: #6a1b9a; }
+        .meta { font-size: 0.9rem; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; }
+
+        .featured-img { width: 100%; height: 300px; object-fit: cover; border-radius: 12px; margin-bottom: 3rem; box-shadow: var(--shadow); }
+
+        .content { font-size: 1.1rem; color: #455a64; }
+        .content h2, .content h3 { color: #8e24aa; margin-top: 2rem; }
+        .content h2 { font-size: 1.8rem; border-left: 4px solid var(--accent); padding-left: 15px; }
+        .content h3 { font-size: 1.5rem; margin-top: 1.5rem; }
+        .content p { margin-bottom: 1.5rem; text-align: justify; }
+
+        /* Sidebar Modules */
+        .sidebar-module {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            border-left: 3px solid var(--accent);
+        }
+        .sidebar-module h4 {
+            font-size: 1.1rem;
+            color: var(--text);
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 0.5rem;
+        }
+
+        /* Tabla de Contenido (TOC) */
+        .toc ul { list-style: none; padding: 0; }
+        .toc li { margin-bottom: 0.5rem; }
+        .toc a { 
+            text-decoration: none; 
+            color: #78909c; 
+            font-size: 0.95rem; 
+            transition: color 0.3s;
+            display: block;
+        }
+        .toc a:hover { color: var(--accent); }
+        .toc .sub-item a { padding-left: 1rem; font-size: 0.9rem; }
+
+        /* Artículos Recomendados */
+        .recommended a {
+            display: block;
+            color: var(--text);
+            text-decoration: none;
+            padding: 0.5rem 0;
+            border-bottom: 1px dotted #e0e0e0;
+            transition: color 0.3s;
+        }
+        .recommended a:hover { color: var(--accent); }
+        .recommended a:last-child { border-bottom: none; }
+
+
+        .btn-back {
+            display: inline-block; margin-top: 3rem; text-decoration: none;
+            color: var(--accent); border: 1px solid var(--accent);
+            padding: 0.8rem 2rem; border-radius: 50px; transition: 0.3s;
+            background-color: transparent;
+        }
+        .btn-back:hover { background: var(--accent); color: #fff; }
+
+        /* Responsive */
+        @media (min-width: 1024px) {
+            .sidebar { position: sticky; top: 100px; height: fit-content; }
+        }
+
+        @media (max-width: 1023px) {
+            .main-wrapper { flex-direction: column; }
+            .sidebar { padding-top: 0; max-width: 100%; order: -1; }
+            .sidebar-module { margin-bottom: 1.5rem; border-left: none; border-top: 3px solid var(--accent); }
+        }
+        @media(max-width: 600px) { 
+            .article-header h1 { font-size: 2rem; }
+            .main-wrapper { margin: 2rem auto; padding: 0 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="main-wrapper">
+        <!-- Sidebar (Tabla de Contenido y Recomendados) -->
+        <aside class="sidebar">
+            
+            <!-- Tabla de Contenido (TOC) -->
+            <div class="sidebar-module toc" id="toc">
+                <h4>Tabla de Contenido</h4>
+                <!-- Lista generada por JS -->
+            </div>
+
+            <!-- Artículos Recomendados -->
+            <div class="sidebar-module recommended">
+                <h4>Artículos Relacionados</h4>
+                <a href="articulo2.html">Protección de Datos Personales</a>
+                <a href="articulo3.html">Prevención del Ciberacoso</a>
+                <a href="articulo4.html">Comprender tu Huella Digital</a>
+            </div>
+
+            <a href="index.html" class="btn-back">← Volver al inicio</a>
+
+        </aside>
+
+        <!-- Contenido Principal del Artículo -->
+        <article class="article-content">
+            <header class="article-header">
+                <div class="meta">Ética / Netiqueta</div>
+                <h1>Buenas Prácticas en Entornos Virtuales</h1>
+            </header>
+            
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=800" alt="Buenas Prácticas" class="featured-img">
+
+            <div class="content">
+                <p>Más allá de la seguridad, el uso responsable de internet implica cultivar buenos hábitos de convivencia, conocidos comúnmente como "Netiqueta". Esto incluye reglas básicas como saludar al iniciar un correo, no escribir todo en mayúsculas (que se interpreta como gritar) y respetar los tiempos de respuesta de los demás. La cortesía digital facilita la comunicación y evita malentendidos innecesarios en entornos laborales y académicos.</p>
+
+                <h2 id="seccion-verificar">Verificación de la Información</h2>
+                <p>En la era de las "Fake News", una buena práctica esencial es no compartir información sin antes verificarla. Ser un usuario responsable implica contrastar las fuentes, leer más allá de los titulares sensacionalistas y evitar la propagación de rumores. Antes de darle al botón de "compartir", debemos asegurarnos de que la información proviene de un sitio confiable y está actualizada.</p>
+
+                <h3 id="seccion-contrastar">Técnicas de Contraste</h3>
+                <p>Una técnica sencilla es buscar el mismo titular en tres fuentes de noticias independientes y reconocidas. Si la información solo aparece en sitios desconocidos o sensacionalistas, es probable que no sea cierta.</p>
+
+                <h2 id="seccion-bienestar">Bienestar y Desconexión Digital</h2>
+                <p>Finalmente, el uso responsable también se refiere al autocuidado. La hiperconexión puede generar ansiedad y fatiga visual. Establecer límites claros, como horarios libres de pantallas antes de dormir o desactivar notificaciones no esenciales, es vital para mantener un equilibrio saludable. La tecnología debe ser una herramienta que sirva a nuestra vida, no el eje que la controle por completo.</p>
+
+                <h3 id="seccion-limites">Estableciendo Límites Clave</h3>
+                <p>Define "zonas libres de tecnología" en tu hogar (como el comedor o el dormitorio) y usa herramientas de monitoreo de tiempo de pantalla para ser consciente de tus hábitos y reducirlos si es necesario.</p>
+            </div>
+        </article>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const content = document.querySelector('.content');
+            const tocContainer = document.getElementById('toc');
+            const ul = document.createElement('ul');
+            let tocHTML = '';
+
+            // Generar TOC desde los encabezados (h2 y h3) del contenido
+            content.querySelectorAll('h2, h3').forEach(heading => {
+                const text = heading.textContent;
+                const id = heading.id;
+                const tag = heading.tagName;
+
+                if (id) { // Solo si tiene ID asignado para poder enlazar
+                    const itemClass = tag === 'H3' ? 'sub-item' : '';
+                    tocHTML += `<li class="${itemClass}"><a href="#${id}">${text}</a></li>`;
+                }
+            });
+            ul.innerHTML = tocHTML;
+            tocContainer.appendChild(ul);
+
+            // Funcionalidad de la Barra de Progreso
+            const progressBar = document.getElementById('progressBar');
+            const article = document.querySelector('.article-content');
+            
+            const updateProgressBar = () => {
+                const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrollTop = document.documentElement.scrollTop;
+                const progress = (scrollTop / scrollHeight) * 100;
+                progressBar.style.width = progress + '%';
+            };
+
+            window.addEventListener('scroll', updateProgressBar);
+            updateProgressBar(); // Inicializar la barra al cargar
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conciencia Digital | Uso Responsable</title>
+    <style>
+        :root {
+            --bg-color: #fcfaff; /* Blanco roto más claro */
+            --text-color: #2c3e50;
+            --accent-color: #4a6fa5; /* Azul corporativo suave */
+            --card-bg: #ffffff;
+            --shadow: 0 12px 30px -15px rgba(0,0,0,0.1);
+            --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Header */
+        header {
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(252, 250, 255, 0.98);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .logo { font-size: 1.6rem; font-weight: 700; color: var(--accent-color); letter-spacing: -0.5px; }
+        nav ul { list-style: none; display: flex; gap: 2rem; }
+        nav a { text-decoration: none; color: var(--text-color); font-size: 0.95rem; font-weight: 500; transition: color 0.3s, transform 0.2s; }
+        nav a:hover { color: var(--accent-color); transform: translateY(-1px); }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: #f7f3ff; /* Tono muy claro para el fondo del hero */
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+        }
+
+        .hero-content { max-width: 50%; padding-right: 2rem; }
+        .hero-content h1 { 
+            font-size: 3.5rem; 
+            margin-bottom: 1rem; 
+            font-weight: 700; 
+            letter-spacing: -1.5px; 
+            color: var(--text-color);
+        }
+        .hero-content h1 span { color: var(--accent-color); }
+        
+        .hero-content p { 
+            font-size: 1.15rem; 
+            color: #5d758c; 
+            margin-bottom: 2rem; 
+            line-height: 1.7;
+        }
+
+        .hero-image { max-width: 45%; }
+        .hero-image img { 
+            width: 100%; 
+            height: auto; 
+            border-radius: 18px; 
+            box-shadow: var(--shadow);
+            transition: transform 0.5s ease;
+        }
+        .hero-image img:hover { transform: scale(1.02); }
+
+        /* Welcome Message */
+        .welcome-section {
+            padding: 4rem 5%;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .welcome-message {
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: #4a6fa5;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transition: opacity 1s ease-in;
+        }
+        .intro-text {
+            font-size: 1.1rem; 
+            color: #78909c; 
+            text-align: justify; 
+            text-align-last: center; 
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* Article Grid */
+        .articles-section {
+            padding: 4rem 5% 6rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .articles-section h2 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 3rem;
+            text-align: center;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0,0,0,0.05);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .card.visible { opacity: 1; transform: translateY(0); }
+        .card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px -15px rgba(0,0,0,0.15); }
+
+        .card-img {
+            height: 200px;
+            background-color: #eee;
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(10%);
+            transition: filter 0.3s;
+        }
+        .card:hover .card-img { filter: grayscale(0%); }
+
+        .card-content { padding: 2rem; flex-grow: 1; display: flex; flex-direction: column; }
+        .card h3 { font-size: 1.4rem; margin-bottom: 1rem; color: var(--text-color); font-weight: 600; }
+        .card p { font-size: 0.95rem; color: #78909c; margin-bottom: 2rem; flex-grow: 1; }
+        
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--accent-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid var(--accent-color);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            align-self: flex-start;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover { background-color: var(--accent-color); color: white; }
+
+        /* Footer */
+        footer { 
+            text-align: center; 
+            padding: 3rem; 
+            font-size: 0.9rem; 
+            color: #90a4ae; 
+            border-top: 1px solid rgba(0,0,0,0.05); 
+            background-color: white;
+        }
+        footer a { color: var(--accent-color); text-decoration: none; }
+
+
+        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+        
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero { flex-direction: column; text-align: center; padding: 4rem 5% 2rem; }
+            .hero-content { max-width: 100%; padding-right: 0; }
+            .hero-image { max-width: 80%; margin-top: 2rem; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-content p { font-size: 1rem; }
+            .articles-section h2 { margin-top: 1rem; font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Conciencia Digital</div>
+        <nav>
+            <ul>
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#articulos-list">Artículos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Ciudadanía <span>Digital</span> Responsable.</h1>
+            <p>
+                Empoderamos a usuarios y organizaciones para navegar en el ecosistema virtual con ética, seguridad y conciencia. 
+                El futuro digital requiere más que tecnología: exige responsabilidad activa en cada clic.
+            </p>
+            <a href="#articulos-list" class="btn">Explorar Temas Clave</a>
+        </div>
+        <div class="hero-image">
+            <!-- Imagen corporativa de alta calidad -->
+            <img src="https://thumbs.dreamstime.com/b/potencial-cerebral-de-la-conciencia-digital-ideas-e-innovaci%C3%B3n-liberar-tu-mente-sinapsis-inteligencia-artificial-anatom%C3%ADa-nube-y-203823676.jpg" alt="Persona usando tecnología de forma responsable">
+        </div>
+    </section>
+
+    <!-- Interactive Welcome Section -->
+    <section class="welcome-section">
+        <div class="welcome-message" id="welcomeMessage"></div>
+        <div class="intro-text">
+            En la era contemporánea, la línea entre nuestra realidad física y nuestra presencia digital se ha desdibujado casi por completo. 
+            Navegar por la red ya no es una actividad aislada, sino una extensión de nuestra ciudadanía y comportamiento social. 
+            El uso responsable de los entornos virtuales implica mucho más que saber manejar herramientas técnicas; se trata de aplicar la ética, 
+            el respeto y la precaución en cada interacción. 
+        </div>
+    </section>
+
+    <!-- Articles Grid Section -->
+    <section class="articles-section" id="articulos-list">
+        <div style="text-align: center;">
+             <h2>Nuestros Artículos</h2>
+        </div>
+        <main class="grid-container">
+            <!-- Artículo 1 -->
+            <article class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1614064641938-3bbee52942c7?q=80&w=800&auto=format&fit=crop');"></div>
+                <div class="card-content">
+                    <h3>Seguridad en Redes Sociales</h3>
+                    <p>Aprende a blindar tus perfiles en redes sociales y gestionar quién ve tu información.</p>
+                    <a href="articulo1.html" class="btn">Leer más</a>
+                </div>
+            </article>
+
+            <!-- Artículo 2 -->
+            <article class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=800&auto=format&fit=crop');"></div>
+                <div class="card-content">
+                    <h3>Protección de Datos</h3>
+                    <p>Tus datos son el nuevo petróleo. Descubre estrategias clave para proteger tu información personal.</p>
+                    <a href="articulo2.html" class="btn">Leer más</a>
+                </div>
+            </article>
+
+            <!-- Artículo 3 -->
+            <article class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1555421689-491a97ff2040?q=80&w=800&auto=format&fit=crop');"></div>
+                <div class="card-content">
+                    <h3>Prevención del Ciberacoso</h3>
+                    <p>Estrategias para identificar, prevenir y actuar ante situaciones de acoso en línea.</p>
+                    <a href="articulo3.html" class="btn">Leer más</a>
+                </div>
+            </article>
+
+            <!-- Artículo 4 -->
+            <article class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=800&auto=format&fit=crop');"></div>
+                <div class="card-content">
+                    <h3>Huella Digital</h3>
+                    <p>Todo lo que haces deja rastro. Comprende el impacto de tu historial en internet.</p>
+                    <a href="articulo4.html" class="btn">Leer más</a>
+                </div>
+            </article>
+
+            <!-- Artículo 5 -->
+            <article class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=800&auto=format&fit=crop');"></div>
+                <div class="card-content">
+                    <h3>Buenas Prácticas</h3>
+                    <p>Netiqueta y hábitos saludables para un entorno digital más amable y eficiente.</p>
+                    <a href="articulo5.html" class="btn">Leer más</a>
+                </div>
+            </article>
+        </main>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Conciencia Digital. Todos los derechos reservados. | <a href="#">Política de Privacidad</a></p>
+    </footer>
+
+    <script>
+        // Animación de la Bienvenida Interactiva
+        document.addEventListener('DOMContentLoaded', () => {
+            const welcomeMessage = document.getElementById('welcomeMessage');
+            
+            // Función para determinar el saludo según la hora
+            const getGreeting = () => {
+                const hour = new Date().getHours();
+                if (hour >= 5 && hour < 12) return '¡Buenos días! Es un placer tenerte aquí.';
+                if (hour >= 12 && hour < 19) return '¡Buenas tardes! Naveguemos con seguridad.';
+                return '¡Buenas noches! Gracias por cuidarte en línea.';
+            };
+
+            welcomeMessage.textContent = getGreeting();
+            
+            // Muestra el mensaje con un pequeño retraso
+            setTimeout(() => {
+                welcomeMessage.style.opacity = '1';
+            }, 500);
+
+
+            // Animación al hacer scroll para las tarjetas de artículos
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Dejar de observar una vez visible
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }); // Empieza a cargar un poco antes
+
+            document.querySelectorAll('.card').forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
